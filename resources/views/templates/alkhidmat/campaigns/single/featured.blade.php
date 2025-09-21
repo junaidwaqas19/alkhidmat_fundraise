@@ -1,0 +1,33 @@
+@php
+    $deadline = new \Carbon\Carbon($campaign->deadline);
+    $difference = $deadline->diffForHumans(null,true);
+@endphp
+<div class="col-xl-6 col-lg-6 col-md-12">
+    <div class="projects grey-bg d-sm-flex mb-30 wow fadeInUp2 animated" data-wow-delay='.1s'>
+        <div class="projects__thumb featured__projects__thumb">
+            <img src="{{ asset(imagePath()['campaign']['path'] . '/' . $campaign->image) }}" alt="">
+            <a href="{{ route('category.campaigns',['name' => $campaign->category->slug]) }}" class="projects-tag">{{ $campaign->category->name }}</a>
+        </div>
+        <div class="projects__content">
+            <h5><a href="{{ route('user.campaign.details', ['slug' => $campaign->slug, 'id' => $campaign->id]) }}">{{ $campaign->short_title }}</a></h5>
+            <div class="skill mb-30">
+                <p class="mb-4">Raised <span>{{ $general->cur_sym }} {{ getAmount($campaign->donation->where('payment_status', 1)->sum('donation')) }}</span></p>
+                <div class="progress">
+                    <div class="progress-bar" style="width: <?php echo e($campaign->percent); ?>%" role="progressbar" aria-valuenow="{{ $campaign->percent }}"
+                         aria-valuemin="0" aria-valuemax="{{ $campaign->percent }}">
+                        <h5 style="left: calc(<?php echo e($campaign->percent); ?>% - 35px)">{{ number_format($campaign->percent > 100 ? '100' : $campaign->percent, 2) }}%</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="projects__content--manager">
+                <ul class="project-manager">
+                    <li class="d-block">
+                        <a href="{{ route('region.campaigns',['id'=>$campaign->region->id,'slug'=>$campaign->region->slug]) }}"><span>{{ $campaign->region->name }}</span></a></li>
+                    <li class="d-block">
+                        <p class="time"><i class="far fa-clock"></i> {{ $difference }} Left</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

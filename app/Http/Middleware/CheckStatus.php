@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Auth;
+class CheckStatus
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \Closure  $next
+     * @return mixed
+     */
+    public function handle($request, Closure $next)
+    {
+        if (Auth::check()) {
+            $user = Auth()->user();
+            if ($user->status){//  && $user->ev  && $user->sv  && $user->tv) {
+                return $next($request);
+            } else {
+                if($user->isBlogger()){
+                    return redirect()->route('blogger.pendingApproval');
+                }
+                return redirect()->route('user.authorization');
+            }
+        }
+        return redirect()->guest(route('user.login'));
+    }
+}
